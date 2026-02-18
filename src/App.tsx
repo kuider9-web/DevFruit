@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import luffy from "./assets/luffy_eatq.gif";
 import "./App.css";
 
-const genererFruitDuDemont = (nb, gril, positionJoueur) => {
+function genererFruitDuDemont(nb, gril, positionJoueur) {
   const fruitDuDemont = [];
   while (fruitDuDemont.length < nb) {
     const x = Math.floor(Math.random() * gril);
@@ -11,15 +11,15 @@ const genererFruitDuDemont = (nb, gril, positionJoueur) => {
       fruitDuDemont.some((p) => p.x === x && p.y === y) ||
       (positionJoueur && positionJoueur.x === x && positionJoueur.y === y);
     if (!dejaPrise) {
-     fruitDuDemont.push({ x, y, id: `${x}-${y}-${Date.now()}-${fruitDuDemont.length}` });
+      fruitDuDemont.push({ x, y, id: `${x}-${y}-${Date.now()}-${fruitDuDemont.length}` });
     }
   }
   return fruitDuDemont;
-};
+}
 
 function App() {
   const grille = 8;
-  const fruitDuDemontParNiveau = 3; 
+  const fruitDuDemontParNiveau = 3;
   const [niveau, setNiveau] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [commande, setCommande] = useState("");
@@ -29,7 +29,6 @@ function App() {
   const [score, setScore] = useState(0);
   const [niveauComplete, setNiveauComplete] = useState(false);
 
-  // Collecte des fruit
   useEffect(() => {
     setFruitDuDemont((prev) => {
       const nouvelles = prev.filter(
@@ -42,26 +41,25 @@ function App() {
     });
   }, [position]);
 
-  // Passage au niveau suivant
   useEffect(() => {
     if (fruitDuDemont.length === 0) {
       setNiveauComplete(true);
     }
   }, [fruitDuDemont]);
 
-  const passerNiveauSuivant = () => {
+  function passerNiveauSuivant() {
     if (niveau === 10) return;
     const prochainNiveau = niveau + 1;
-    const nbFruitDuDemont = fruitDuDemontParNiveau + 1;
+    const nbFruitDuDemont = fruitDuDemontParNiveau + prochainNiveau;
     const depart = { x: 0, y: 0 };
     setNiveau(prochainNiveau);
     setPosition(depart);
     setFruitDuDemont(genererFruitDuDemont(nbFruitDuDemont, grille, depart));
     setNiveauComplete(false);
     setCommande("");
-  };
+  }
 
-  const reinitialiser = () => {
+  function reinitialiser() {
     const depart = { x: 0, y: 0 };
     setNiveau(1);
     setScore(0);
@@ -69,9 +67,9 @@ function App() {
     setFruitDuDemont(genererFruitDuDemont(fruitDuDemontParNiveau, grille, depart));
     setNiveauComplete(false);
     setCommande("");
-  };
+  }
 
-  const executerCommande = () => {
+  function executerCommande() {
     const match = commande.match(/(droite|gauche|haut|bas)\((\d+)\)/);
     if (!match) return;
     const direction = match[1];
@@ -91,7 +89,7 @@ function App() {
       return { x, y };
     });
     setCommande("");
-  };
+  }
 
   return (
     <div className="app">
@@ -104,11 +102,18 @@ function App() {
 
       {niveauComplete && (
         <div className="niveau-complete">
-          <p>🎉 Niveau {niveau} complété !</p>
-          <button onClick={passerNiveauSuivant}>
-            ➡️ Niveau {niveau + 1}
-          </button>
-          <button onClick={reinitialiser}>🔄 Recommencer</button>
+          {niveau === 10 ? (
+            <>
+              <p>🏆 Félicitations tu as terminé tous les niveaux !</p>
+              <button onClick={reinitialiser}>🔄 Rejouer depuis le début</button>
+            </>
+          ) : (
+            <>
+              <p>🎉 Niveau {niveau} complété !</p>
+              <button onClick={passerNiveauSuivant}>➡️ Niveau {niveau + 1}</button>
+              <button onClick={reinitialiser}>🔄 Recommencer</button>
+            </>
+          )}
         </div>
       )}
 
