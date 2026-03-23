@@ -140,6 +140,133 @@ const questions: Question[] = [
     reponse: "switch",
     indice: "Très utile quand on a beaucoup de cas. Chaque cas commence par 'case' et finit par 'break'.",
   },
+  // --- Les bases ---
+  {
+    question: "Quel opérateur retourne le type d'une valeur ?",
+    choix: ["typeOf", "typeof", "getType", "instanceof"],
+    reponse: "typeof",
+    indice: "Tout en minuscules. typeof 42 retourne 'number', typeof 'salut' retourne 'string'.",
+  },
+  {
+    question: "Comment insérer une variable dans une chaîne en ES6 ?",
+    choix: ["'Bonjour ' + nom", "`Bonjour ${nom}`", "'Bonjour {nom}'", "f'Bonjour {nom}'"],
+    reponse: "`Bonjour ${nom}`",
+    indice: "On utilise des backticks (`) et ${} pour insérer une variable. C'est un template literal.",
+  },
+  {
+    question: "Quelle est la syntaxe de l'opérateur ternaire ?",
+    choix: ["condition ? siVrai : siFaux", "if condition then siVrai else siFaux", "condition ?? siVrai : siFaux", "condition -> siVrai | siFaux"],
+    reponse: "condition ? siVrai : siFaux",
+    indice: "Un if/else en une ligne. Le ? sépare la condition du résultat vrai, le : du résultat faux.",
+  },
+  {
+    question: "Quel opérateur retourne true si au moins UNE condition est vraie ?",
+    choix: ["&&", "!", "??", "||"],
+    reponse: "||",
+    indice: "En anglais 'OR'. Au moins une suffit. Son contraire est && (AND).",
+  },
+  {
+    question: "Quelle méthode divise une string en tableau selon un séparateur ?",
+    choix: ["slice", "split", "cut", "divide"],
+    reponse: "split",
+    indice: "'hello world'.split(' ') donne ['hello', 'world']. Le contraire de join().",
+  },
+  {
+    question: "Quelle méthode réunit les éléments d'un tableau en une string ?",
+    choix: ["toString", "concat", "join", "merge"],
+    reponse: "join",
+    indice: "['a','b','c'].join('-') donne 'a-b-c'. Le contraire de split().",
+  },
+  {
+    question: "Comment accéder à la propriété 'age' d'un objet 'personne' ?",
+    choix: ["personne->age", "personne[age]", "personne.age", "personne::age"],
+    reponse: "personne.age",
+    indice: "La notation pointée : objet.propriété. On peut aussi écrire personne['age'] avec des guillemets.",
+  },
+  {
+    question: "Quelle méthode retourne un tableau de toutes les clés d'un objet ?",
+    choix: ["Object.values()", "Object.keys()", "Object.entries()", "Object.props()"],
+    reponse: "Object.keys()",
+    indice: "Object.keys({a:1, b:2}) retourne ['a', 'b']. Très utile pour parcourir un objet.",
+  },
+  {
+    question: "Quelle boucle parcourt directement les valeurs d'un tableau ?",
+    choix: ["for (let i = 0...)", "for...in", "for...of", "forEach"],
+    reponse: "for...of",
+    indice: "for (const fruit of fruits) — on récupère chaque valeur directement, sans index.",
+  },
+  {
+    question: "Quelle est la différence principale entre let et var ?",
+    choix: ["let est global, var est local", "let a une portée de bloc {}, var a une portée de fonction", "let est plus rapide que var", "Il n'y a aucune différence"],
+    reponse: "let a une portée de bloc {}, var a une portée de fonction",
+    indice: "Une variable let dans un if {} n'existe pas en dehors. Une var si. C'est pourquoi on préfère let.",
+  },
+  {
+    question: "Que vaut 'typeof null' en JavaScript ?",
+    choix: ["'null'", "'undefined'", "'object'", "'boolean'"],
+    reponse: "'object'",
+    indice: "C'est un bug historique de JS ! typeof null retourne 'object' alors que null n'est pas un objet.",
+  },
+  {
+    question: "Quelle méthode vérifie si un tableau contient une valeur précise ?",
+    choix: ["find", "some", "has", "includes"],
+    reponse: "includes",
+    indice: "[1,2,3].includes(2) retourne true. Simple et lisible, parfait pour vérifier la présence d'une valeur.",
+  },
+  {
+    question: "Quelle méthode supprime les espaces en début et fin d'une string ?",
+    choix: ["strip", "clean", "trim", "remove"],
+    reponse: "trim",
+    indice: "'  bonjour  '.trim() donne 'bonjour'. Très utile pour nettoyer les saisies utilisateur.",
+  },
+  {
+    question: "Comment extraire 'a' et 'b' depuis l'objet { a: 1, b: 2 } en une ligne ?",
+    choix: ["let a = obj.a, b = obj.b", "const { a, b } = obj", "const [a, b] = obj", "let (a, b) = obj"],
+    reponse: "const { a, b } = obj",
+    indice: "C'est la déstructuration d'objet. Les accolades {} extraient les propriétés par leur nom.",
+  },
+  {
+    question: "Quel bloc capture et gère les erreurs en JavaScript ?",
+    choix: ["if / else", "try / catch", "throw / handle", "error / rescue"],
+    reponse: "try / catch",
+    indice: "Le code risqué va dans try{}, si une erreur se produit elle est capturée dans catch(err){}.",
+  },
+  {
+    question: "Quelle méthode convertit un objet JavaScript en string JSON ?",
+    choix: ["JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.encode()"],
+    reponse: "JSON.stringify()",
+    indice: "stringify = 'transformer en string'. JSON.parse() fait l'inverse : string → objet.",
+  },
+  {
+    question: "Quelle méthode retourne l'index d'un élément dans un tableau ?",
+    choix: ["findIndex", "search", "indexOf", "position"],
+    reponse: "indexOf",
+    indice: "['a','b','c'].indexOf('b') retourne 1. Si l'élément n'existe pas, retourne -1.",
+  },
+  {
+    question: "Comment définir une valeur par défaut pour un paramètre de fonction ?",
+    choix: ["function f(x || 0) {}", "function f(x = 0) {}", "function f(x ?? 0) {}", "function f(default x = 0) {}"],
+    reponse: "function f(x = 0) {}",
+    indice: "Le = dans les paramètres définit la valeur utilisée si on n'en passe pas. C'est l'ES6.",
+  },
+  {
+    question: "Quelle méthode génère un nombre décimal aléatoire entre 0 et 1 ?",
+    choix: ["Math.random()", "Math.rand()", "Math.floor()", "Number.random()"],
+    reponse: "Math.random()",
+    indice: "Pour un entier entre 0 et N : Math.floor(Math.random() * N). Très utilisé dans les jeux !",
+  },
+  {
+    question: "Comment extraire les éléments 1 et 2 d'un tableau avec la déstructuration ?",
+    choix: ["const { 0, 1 } = arr", "const [a, b] = arr", "const (a, b) = arr", "const a, b = arr"],
+    reponse: "const [a, b] = arr",
+    indice: "La déstructuration de tableau utilise des crochets []. L'ordre compte, pas les noms.",
+  },
+  {
+    question: "Que retourne 'every()' si tous les éléments respectent la condition ?",
+    choix: ["le tableau filtré", "undefined", "true", "1"],
+    reponse: "true",
+    indice: "[2,4,6].every(n => n % 2 === 0) retourne true car tous sont pairs. Un seul faux → false.",
+  },
 ];
 
 function genererFruits(nb: number, grille: number, positionJoueur: Position): Fruit[] {
