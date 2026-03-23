@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# 🍈 DevFruit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Apprends le JavaScript en jouant à la manière de One Piece.
 
-Currently, two official plugins are available:
+**DevFruit** est un jeu éducatif inspiré de l'univers One Piece. Déplace Luffy sur une grille en tapant des commandes JavaScript, collecte les fruits du démon et réponds à des questions pour passer au niveau suivant.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 **[Jouer en ligne](https://devfruit.vercel.app)**
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Gameplay
 
-## Expanding the ESLint configuration
+1. Tape une commande pour déplacer Luffy : `droite(2)`, `gauche(1)`, `haut(3)`, `bas(2)`
+2. Collecte tous les 🍈 fruits du démon sur la grille
+3. Réponds correctement à la question JavaScript pour passer au niveau suivant
+4. Tu as **3 vies** et un **timer** par niveau — gère ton temps !
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Fonctionnalités
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- 40 niveaux couvrant les bases du JavaScript (variables, fonctions, tableaux, objets, ES6+)
+- Système de vies ❤️ et timer ⏱️ par niveau
+- Streak de bonnes réponses 🔥
+- Meilleur score sauvegardé localement
+- Récapitulatif des questions ratées en fin de partie
+- Contrôles clavier et D-pad mobile
+- Sons et effets visuels
+- Fond animé avec particules
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Stack technique
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Outil | Usage |
+|-------|-------|
+| React 18 | UI et gestion d'état |
+| TypeScript | Typage |
+| Vite | Build |
+| Web Audio API | Sons générés sans fichiers externes |
+| CSS | Animations, thème One Piece |
+| Vercel | Déploiement |
+
+## Lancer en local
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
+
+---
+
+Projet réalisé dans le cadre d'un protojam — Kuider Boutaiba
