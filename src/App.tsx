@@ -80,6 +80,66 @@ const questions: Question[] = [
     reponse: "%",
     indice: "10 divisé par 3 = 3, reste 1. Cet opérateur te donne ce reste.",
   },
+  {
+    question: "Quelle méthode transforme chaque élément d'un tableau en un nouveau tableau ?",
+    choix: ["filter", "forEach", "map", "reduce"],
+    reponse: "map",
+    indice: "Elle 'mappe' chaque valeur vers une nouvelle valeur. Le tableau résultat a la même taille.",
+  },
+  {
+    question: "Comment accède-t-on à la longueur d'un tableau ?",
+    choix: ["tableau.size", "tableau.count", "tableau.length", "tableau.len"],
+    reponse: "tableau.length",
+    indice: "C'est une propriété, pas une méthode. Pas de parenthèses !",
+  },
+  {
+    question: "Quel opérateur combine deux conditions qui doivent être vraies toutes les deux ?",
+    choix: ["||", "!", "??", "&&"],
+    reponse: "&&",
+    indice: "En anglais 'AND'. Les deux doivent être vraies.",
+  },
+  {
+    question: "Comment écrire une fonction fléchée qui double un nombre ?",
+    choix: ["function(x) { x * 2 }", "x => x * 2", "x -> x * 2", "(x) { return x * 2 }"],
+    reponse: "x => x * 2",
+    indice: "Syntaxe ES6 : paramètre, flèche, expression. Pas besoin de 'return' si c'est une seule expression.",
+  },
+  {
+    question: "Quelle méthode vérifie si au moins un élément d'un tableau respecte une condition ?",
+    choix: ["every", "find", "includes", "some"],
+    reponse: "some",
+    indice: "Son contraire est 'every' (tous). 'some' = au moins un.",
+  },
+  {
+    question: "Quel mot clé utilise-t-on pour attendre le résultat d'une promesse ?",
+    choix: ["wait", "async", "then", "await"],
+    reponse: "await",
+    indice: "En anglais 'attendre'. Il doit être dans une fonction 'async'.",
+  },
+  {
+    question: "Comment copier un tableau sans modifier l'original ?",
+    choix: ["[...tableau]", "tableau.copy()", "Object.clone(tableau)", "tableau.duplicate()"],
+    reponse: "[...tableau]",
+    indice: "L'opérateur spread '...' étale les éléments dans un nouveau tableau.",
+  },
+  {
+    question: "Quelle méthode retourne le premier élément d'un tableau qui vérifie une condition ?",
+    choix: ["filter", "findIndex", "find", "some"],
+    reponse: "find",
+    indice: "Elle retourne l'élément lui-même (pas son index). Si rien trouvé, retourne undefined.",
+  },
+  {
+    question: "Comment convertir la string '42' en nombre avec la méthode moderne ?",
+    choix: ["parseInt('42')", "+'42'", "Number('42')", "Toutes ces réponses"],
+    reponse: "Toutes ces réponses",
+    indice: "parseInt, le + unaire, et Number() fonctionnent tous. Le + unaire est le plus court !",
+  },
+  {
+    question: "Quelle structure permet de tester plusieurs valeurs d'une variable ?",
+    choix: ["if / else if", "switch", "try / catch", "while"],
+    reponse: "switch",
+    indice: "Très utile quand on a beaucoup de cas. Chaque cas commence par 'case' et finit par 'break'.",
+  },
 ];
 
 function genererFruits(nb: number, grille: number, positionJoueur: Position): Fruit[] {
@@ -163,7 +223,7 @@ function App() {
   }
 
   function passerNiveauSuivant() {
-    if (niveau === 10) return;
+    if (niveau === questions.length) return;
     const prochainNiveau = niveau + 1;
     const depart: Position = { x: 0, y: 0 };
     setNiveau(prochainNiveau);
@@ -197,17 +257,18 @@ function App() {
     setCommande("");
   }
 
-  const progressPercent = ((niveau - 1) / 10) * 100;
+  const total = questions.length;
+  const progressPercent = ((niveau - 1) / total) * 100;
 
   return (
     <div className="app">
-      <h2>🏴‍☠️ InitierCode — Niveau {niveau}/10</h2>
+      <h2>🏴‍☠️ InitierCode — Niveau {niveau}/{questions.length}</h2>
 
       {/* Barre de progression */}
       <div className="progress-bar">
         <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
         <div className="progress-labels">
-          {Array.from({ length: 10 }, (_, i) => (
+          {Array.from({ length: total }, (_, i) => (
             <span key={i} className={`progress-dot ${i < niveau ? "done" : i === niveau - 1 ? "current" : ""}`} />
           ))}
         </div>
@@ -225,7 +286,7 @@ function App() {
 
       {niveauComplete && (
         <div className="niveau-complete">
-          {niveau === 10 ? (
+          {niveau === total ? (
             <>
               <p className="victoire">🏆 Félicitations, tu as terminé les 10 niveaux !</p>
               <p className="score-final">Score final : {score} fruits collectés</p>
