@@ -77,7 +77,7 @@ const questions: Question[] = [
   { question: "Que retourne 'every()' si tous les éléments respectent la condition ?", choix: ["le tableau filtré", "undefined", "true", "1"], reponse: "true", indice: "[2,4,6].every(n => n % 2 === 0) retourne true car tous sont pairs. Un seul faux → false." },
 ];
 
-const BEST_SCORE_KEY = "initierCode_bestScore";
+const BEST_SCORE_KEY = "devfruit_bestScore";
 const BASE_TIME = 45;
 
 function timeForLevel(n: number): number {
@@ -324,7 +324,7 @@ export default function App() {
         <ParticlesBackground particles={particles} />
         <div className="app splash">
           <div className="splash-content">
-            <h1 className="splash-title">🏴‍☠️ InitierCode</h1>
+            <h1 className="splash-title">🏴‍☠️ DevFruit</h1>
             <p className="splash-subtitle">Apprends le JavaScript en jouant !</p>
             <div className="splash-desc">
               <p>Déplace <strong>Luffy</strong> sur la grille en tapant des commandes :</p>
@@ -380,7 +380,7 @@ export default function App() {
       <ParticlesBackground particles={particles} />
       <div className="app">
         <div className="game-header">
-          <h2>🏴‍☠️ InitierCode — Niveau {niveau}/{total}</h2>
+          <h2>🏴‍☠️ DevFruit — Niveau {niveau}/{total}</h2>
           <button className="mute-btn" onClick={() => setMuted((m) => !m)} title={muted ? "Activer le son" : "Couper le son"}>
             {muted ? "🔇" : "🔊"}
           </button>
