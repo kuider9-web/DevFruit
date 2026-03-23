@@ -2,90 +2,123 @@ import { useState, useEffect } from "react";
 import luffy from "./assets/luffy_eatq.gif";
 import "./App.css";
 
-const questions = [
+interface Question {
+  question: string;
+  choix: string[];
+  reponse: string;
+  indice: string;
+}
+
+interface Position {
+  x: number;
+  y: number;
+}
+
+interface Fruit {
+  x: number;
+  y: number;
+}
+
+const questions: Question[] = [
   {
     question: "Quel mot clé déclare une variable qui ne change pas ?",
     choix: ["let", "const", "var", "function"],
     reponse: "const",
+    indice: "Son nom vient du mot 'constante'... elle ne change jamais !",
   },
   {
     question: "Quel symbole vérifie l'égalité stricte en JS ?",
     choix: ["==", "=", "===", "!="],
     reponse: "===",
+    indice: "Il vérifie à la fois la valeur ET le type. Il a trois signes.",
   },
   {
     question: "Quelle méthode ajoute un élément à la fin d'un tableau ?",
     choix: ["pop", "shift", "push", "splice"],
     reponse: "push",
+    indice: "Imagine que tu 'pousses' un élément dans le tableau.",
   },
   {
     question: "Quel mot clé crée une fonction ?",
     choix: ["const", "function", "return", "class"],
     reponse: "function",
+    indice: "C'est le mot anglais qui signifie... 'fonction' !",
   },
   {
     question: "Quelle méthode supprime le dernier élément d'un tableau ?",
     choix: ["push", "shift", "splice", "pop"],
     reponse: "pop",
+    indice: "Comme une bulle qui éclate à la fin : 'pop' !",
   },
   {
     question: "Quel type de boucle s'arrête quand une condition est fausse ?",
     choix: ["for", "forEach", "while", "map"],
     reponse: "while",
+    indice: "En anglais ça veut dire 'tant que'. Elle tourne tant que la condition est vraie.",
   },
   {
     question: "Quelle méthode convertit un string en nombre entier ?",
     choix: ["parseFloat", "parseInt", "Number", "toString"],
     reponse: "parseInt",
+    indice: "'parse' = analyser, 'Int' = integer (entier). Pas de virgule !",
   },
   {
     question: "Quel mot clé renvoie une valeur dans une fonction ?",
     choix: ["break", "continue", "return", "yield"],
     reponse: "return",
+    indice: "En anglais ça veut dire 'retourner'. La fonction te retourne quelque chose.",
   },
   {
     question: "Quelle méthode filtre les éléments d'un tableau ?",
     choix: ["map", "find", "filter", "reduce"],
     reponse: "filter",
+    indice: "Son nom en anglais est exactement ce qu'elle fait : elle 'filtre' !",
   },
   {
     question: "Quel opérateur donne le reste d'une division ?",
     choix: ["/", "*", "-", "%"],
     reponse: "%",
+    indice: "10 divisé par 3 = 3, reste 1. Cet opérateur te donne ce reste.",
   },
 ];
 
-function genererFruitDuDemont(nb, gril, positionJoueur) {
-  const fruitDuDemont = [];
-  while (fruitDuDemont.length < nb) {
-    const x = Math.floor(Math.random() * gril);
-    const y = Math.floor(Math.random() * gril);
+function genererFruits(nb: number, grille: number, positionJoueur: Position): Fruit[] {
+  const fruits: Fruit[] = [];
+  while (fruits.length < nb) {
+    const x = Math.floor(Math.random() * grille);
+    const y = Math.floor(Math.random() * grille);
     const dejaPrise =
-      fruitDuDemont.some((f) => f.x === x && f.y === y) ||
-      (positionJoueur && positionJoueur.x === x && positionJoueur.y === y);
+      fruits.some((f) => f.x === x && f.y === y) ||
+      (positionJoueur.x === x && positionJoueur.y === y);
     if (!dejaPrise) {
-      fruitDuDemont.push({ x, y });
+      fruits.push({ x, y });
     }
   }
-  return fruitDuDemont;
+  return fruits;
+}
+
+function clamp(val: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, val));
 }
 
 function App() {
   const grille = 8;
-  const fruitDuDemontParNiveau = 3;
+  const fruitsParNiveau = 3;
+
   const [niveau, setNiveau] = useState(1);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [position, setPosition] = useState<Position>({ x: 0, y: 0 });
   const [commande, setCommande] = useState("");
-  const [fruitDuDemont, setFruitDuDemont] = useState(() =>
-    genererFruitDuDemont(fruitDuDemontParNiveau, grille, { x: 0, y: 0 })
+  const [fruits, setFruits] = useState<Fruit[]>(() =>
+    genererFruits(fruitsParNiveau, grille, { x: 0, y: 0 })
   );
   const [score, setScore] = useState(0);
   const [niveauComplete, setNiveauComplete] = useState(false);
   const [afficherQuestion, setAfficherQuestion] = useState(false);
   const [messageErreur, setMessageErreur] = useState("");
+  const [passMobile, setPasMobile] = useState(1);
 
   useEffect(() => {
-    setFruitDuDemont((prev) => {
+    setFruits((prev) => {
       const nouvelles = prev.filter(
         (f) => !(f.x === position.x && f.y === position.y)
       );
@@ -97,13 +130,20 @@ function App() {
   }, [position]);
 
   useEffect(() => {
-    if (fruitDuDemont.length === 0) {
+    if (fruits.length === 0) {
       setNiveauComplete(true);
       setAfficherQuestion(true);
     }
-  }, [fruitDuDemont]);
+  }, [fruits]);
 
-  function validerReponse(choix) {
+  function deplacer(dx: number, dy: number) {
+    setPosition((prev) => ({
+      x: clamp(prev.x + dx, 0, grille - 1),
+      y: clamp(prev.y + dy, 0, grille - 1),
+    }));
+  }
+
+  function validerReponse(choix: string) {
     const bonneReponse = questions[niveau - 1].reponse;
     if (choix === bonneReponse) {
       setAfficherQuestion(false);
@@ -112,9 +152,9 @@ function App() {
     } else {
       setMessageErreur("❌ Mauvaise réponse ! Le niveau recommence...");
       setTimeout(() => {
-        const depart = { x: 0, y: 0 };
+        const depart: Position = { x: 0, y: 0 };
         setPosition(depart);
-        setFruitDuDemont(genererFruitDuDemont(fruitDuDemontParNiveau + niveau, grille, depart));
+        setFruits(genererFruits(fruitsParNiveau + niveau, grille, depart));
         setNiveauComplete(false);
         setAfficherQuestion(false);
         setMessageErreur("");
@@ -125,20 +165,20 @@ function App() {
   function passerNiveauSuivant() {
     if (niveau === 10) return;
     const prochainNiveau = niveau + 1;
-    const depart = { x: 0, y: 0 };
+    const depart: Position = { x: 0, y: 0 };
     setNiveau(prochainNiveau);
     setPosition(depart);
-    setFruitDuDemont(genererFruitDuDemont(fruitDuDemontParNiveau + prochainNiveau, grille, depart));
+    setFruits(genererFruits(fruitsParNiveau + prochainNiveau, grille, depart));
     setNiveauComplete(false);
     setCommande("");
   }
 
   function reinitialiser() {
-    const depart = { x: 0, y: 0 };
+    const depart: Position = { x: 0, y: 0 };
     setNiveau(1);
     setScore(0);
     setPosition(depart);
-    setFruitDuDemont(genererFruitDuDemont(fruitDuDemontParNiveau, grille, depart));
+    setFruits(genererFruits(fruitsParNiveau, grille, depart));
     setNiveauComplete(false);
     setAfficherQuestion(false);
     setMessageErreur("");
@@ -150,42 +190,52 @@ function App() {
     if (!match) return;
     const direction = match[1];
     const valeur = parseInt(match[2], 10);
-    setPosition((prev) => {
-      let { x, y } = prev;
-      switch (direction) {
-        case "droite": x += valeur; break;
-        case "gauche": x -= valeur; break;
-        case "haut":   y -= valeur; break;
-        case "bas":    y += valeur; break;
-        default: break;
-      }
-      x = Math.max(0, Math.min(grille - 1, x));
-      y = Math.max(0, Math.min(grille - 1, y));
-      return { x, y };
-    });
+    deplacer(
+      direction === "droite" ? valeur : direction === "gauche" ? -valeur : 0,
+      direction === "bas" ? valeur : direction === "haut" ? -valeur : 0
+    );
     setCommande("");
   }
 
+  const progressPercent = ((niveau - 1) / 10) * 100;
+
   return (
     <div className="app">
-      <h2>🏴‍☠️ Luffy - Niveau {niveau}</h2>
+      <h2>🏴‍☠️ InitierCode — Niveau {niveau}/10</h2>
+
+      {/* Barre de progression */}
+      <div className="progress-bar">
+        <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
+        <div className="progress-labels">
+          {Array.from({ length: 10 }, (_, i) => (
+            <span key={i} className={`progress-dot ${i < niveau ? "done" : i === niveau - 1 ? "current" : ""}`} />
+          ))}
+        </div>
+      </div>
+
+      <div className="tuto">
+        <p>Tape une commande : <code>droite(2)</code>, <code>gauche(1)</code>, <code>haut(3)</code>, <code>bas(2)</code></p>
+        <p>🍈 Collecte tous les fruits du démon, puis réponds à la question JS pour passer au niveau suivant !</p>
+      </div>
 
       <div className="infos">
-        <span>🍈 Restantes : {fruitDuDemont.length}</span>
-        <span>🏆 Score total : {score}</span>
+        <span>🍈 Restantes : {fruits.length}</span>
+        <span>🏆 Score : {score}</span>
       </div>
 
       {niveauComplete && (
         <div className="niveau-complete">
           {niveau === 10 ? (
             <>
-              <p>🏆 Félicitations tu as terminé tous les niveaux !</p>
+              <p className="victoire">🏆 Félicitations, tu as terminé les 10 niveaux !</p>
+              <p className="score-final">Score final : {score} fruits collectés</p>
               <button onClick={reinitialiser}>🔄 Rejouer depuis le début</button>
             </>
           ) : afficherQuestion ? (
             <>
               <p>🎉 Niveau {niveau} complété ! Réponds pour continuer :</p>
               <p className="question">{questions[niveau - 1].question}</p>
+              <p className="indice">💡 {questions[niveau - 1].indice}</p>
               <div className="choix">
                 {questions[niveau - 1].choix.map((c) => (
                   <button key={c} onClick={() => validerReponse(c)}>
@@ -200,28 +250,56 @@ function App() {
       )}
 
       {!niveauComplete && (
-        <div className="controls">
-          <input
-            type="text"
-            value={commande}
-            onChange={(e) => setCommande(e.target.value)}
-            placeholder="Ex: droite(3)"
-            onKeyDown={(e) => e.key === "Enter" && executerCommande()}
-          />
-          <button onClick={executerCommande}>Exécuter</button>
-          <button onClick={reinitialiser}>🔄 Restart</button>
-        </div>
+        <>
+          {/* Commande clavier */}
+          <div className="controls">
+            <input
+              type="text"
+              value={commande}
+              onChange={(e) => setCommande(e.target.value)}
+              placeholder="Ex: droite(3)"
+              onKeyDown={(e) => e.key === "Enter" && executerCommande()}
+            />
+            <button onClick={executerCommande}>Exécuter</button>
+            <button onClick={reinitialiser}>🔄 Restart</button>
+          </div>
+
+          {/* Contrôles mobiles */}
+          <div className="mobile-controls">
+            <div className="mobile-step">
+              <span>Pas :</span>
+              {[1, 2, 3].map((n) => (
+                <button
+                  key={n}
+                  className={`step-btn ${passMobile === n ? "active" : ""}`}
+                  onClick={() => setPasMobile(n)}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            <div className="dpad">
+              <button className="dpad-btn" onClick={() => deplacer(0, -passMobile)}>▲</button>
+              <div className="dpad-row">
+                <button className="dpad-btn" onClick={() => deplacer(-passMobile, 0)}>◀</button>
+                <div className="dpad-center">🏴‍☠️</div>
+                <button className="dpad-btn" onClick={() => deplacer(passMobile, 0)}>▶</button>
+              </div>
+              <button className="dpad-btn" onClick={() => deplacer(0, passMobile)}>▼</button>
+            </div>
+          </div>
+        </>
       )}
 
       <div
         className="grid"
-        style={{ gridTemplateColumns: `repeat(${grille}, 120px)` }}
+        style={{ gridTemplateColumns: `repeat(${grille}, 1fr)` }}
       >
-        {[...Array(grille * grille)].map((_, index) => {
+        {Array.from({ length: grille * grille }, (_, index) => {
           const x = index % grille;
           const y = Math.floor(index / grille);
           const isPlayer = position.x === x && position.y === y;
-          const fruit = fruitDuDemont.find((f) => f.x === x && f.y === y);
+          const fruit = fruits.find((f) => f.x === x && f.y === y);
           return (
             <div key={index} className={`cell ${isPlayer ? "player" : ""}`}>
               {isPlayer ? <img src={luffy} alt="luffy" /> : fruit ? "🍈" : ""}
